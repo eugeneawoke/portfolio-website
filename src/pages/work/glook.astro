@@ -1,0 +1,58 @@
+---
+import Site from '../../layouts/Site.astro';
+import CorensHint from '../../components/CorensHint.astro';
+---
+
+<Site
+  title="Glook | AI Application Quality Case Study by Eugene Gusakov"
+  description="Eugene Gusakov's Glook case study covers confidence, scoring, unavailable measurements and testing for an AI-assisted web-audit product."
+  path="/work/glook"
+>
+  <article>
+    <header class="wrap case-hero">
+      <a class="back" href="/#work"><span aria-hidden="true">←</span> Independent work</a>
+      <div class="case-title">
+        <h1>Glook</h1>
+        <p class="lead">A web audit with rules for what can affect a score</p>
+      </div>
+      <p class="status"><a href="https://glook.dev/">glook.dev <span aria-hidden="true">↗</span></a> · Private beta temporarily offline after a security incident while safeguards are strengthened.</p>
+    </header>
+
+    <section class="case-field">
+      <div class="wrap split section-pad">
+        <h2>What Glook checks</h2>
+        <div class="prose">
+          <p>I built Glook, formerly ShipReady, to audit SEO, AI visibility, security, performance, mobile behavior and accessibility. Scan results can be accessed through REST and MCP.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split section-pad">
+      <h2>The quality contract</h2>
+      <div class="prose">
+        <p>Glook classifies findings as verified, likely or heuristic. Only verified findings that are eligible for scoring affect the score.</p>
+        <dl class="contract">
+          <div><dt>Verified</dt><dd>A finding with confirmation. Eligible findings can affect the score.</dd></div>
+          <div><dt>Likely or heuristic</dt><dd>Findings the report can surface without changing the score.</dd></div>
+          <div><dt>Unavailable</dt><dd>A measurement that could not be made. It can never show as a pass.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="case-field">
+      <div class="wrap split section-pad">
+        <h2>How I test it</h2>
+        <div class="prose">
+          <p>I combine unit and browser tests with manual scan smoke checks. The manual checks cover workflows that browser automation alone cannot verify reliably.</p>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <aside aria-labelledby="next-case-heading">
+    <div class="wrap next-case">
+      <h2 id="next-case-heading">Other work</h2>
+      <CorensHint />
+    </div>
+  </aside>
+</Site>

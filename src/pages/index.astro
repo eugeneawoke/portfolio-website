@@ -1,0 +1,179 @@
+---
+import Site from '../layouts/Site.astro';
+import CorensHint from '../components/CorensHint.astro';
+
+const cv = '/Eugene_Gusakov_AI_Quality_CV.pdf';
+const email = 'egusakov74@gmail.com';
+const linkedin = 'https://www.linkedin.com/in/eugene-gusakov/';
+const github = 'https://github.com/eugeneawoke';
+const telegram = 'https://t.me/eugenegusakov';
+
+const experience = [
+  {
+    name: 'Independent Builder and QA Practitioner',
+    dates: 'Jan 2026 – Present',
+    detail: 'Build and verify AI-assisted products using specifications, code review, automated checks and manual smoke tests.',
+  },
+  {
+    name: 'Plummygames',
+    project: 'Star Merge',
+    dates: 'Dec 2024 – Dec 2025',
+    detail: 'Owned functional coverage for gameplay, progression and economy. Verified LiveOps rules, server configuration, Firebase A/B setup, and iOS and Android releases and hotfixes.',
+  },
+  {
+    name: 'iLogos',
+    project: 'Gods Unchained',
+    dates: 'May 2023 – Dec 2023',
+    detail: 'Turned requirements into a QA strategy and regression coverage. Tested the launcher and game client and coordinated verification with the customer team.',
+  },
+  {
+    name: 'Glera Games',
+    project: 'Riddle Road and Road Trip',
+    dates: 'Apr 2021 – May 2023',
+    detail: 'Tested game mechanics, progression, localization, analytics events and server updates. Used logs to make defects easier to reproduce.',
+  },
+  {
+    name: 'SolbegSoft',
+    dates: 'Mar 2019 – Mar 2021',
+    detail: 'Covered the QA cycle across seven web and mobile client products, from requirements and test design to API checks and release verification.',
+  },
+  {
+    name: 'Skyeng',
+    project: 'Skyeng Kids',
+    dates: 'Feb 2018 – Mar 2019',
+    detail: 'Clarified requirements, maintained test cases and defect records, verified fixes and trained new team members.',
+  },
+  {
+    name: 'STForex and Andersen Lab',
+    dates: 'Jan 2017 – Jan 2018',
+    detail: 'Tested web and e-commerce products and documented defects.',
+  },
+];
+
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: Astro.site!.href,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': new URL('/#eugene-gusakov', Astro.site!).href,
+    name: 'Eugene Gusakov',
+    url: Astro.site!.href,
+    jobTitle: 'Mobile Game QA Engineer',
+    sameAs: [linkedin, github, telegram],
+    knowsAbout: ['Mobile Game QA', 'LiveOps', 'Game economy', 'Release testing', 'AI-assisted QA', 'LLM evaluation', 'AI application quality'],
+  },
+};
+---
+
+<Site
+  title="Eugene Gusakov | Mobile Game QA Engineer & AI-Assisted QA"
+  description="Eugene Gusakov has nine years in QA, with a focus on mobile games and release testing. Explore his AI-assisted QA, LLM evaluation and AI application quality work."
+  path="/"
+  profile
+>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(profile)} />
+  <section class="hero wrap" aria-labelledby="eugene-gusakov">
+    <div class="hero-mast">
+      <h1 class="name" id="eugene-gusakov">
+        <span><span class="name-word">Eugene</span></span>
+        <span><span class="name-word">Gusakov</span></span>
+      </h1>
+      <figure class="hero-image">
+        <img
+          src="/eugene-portrait.webp"
+          srcset="/eugene-portrait-small.webp 480w, /eugene-portrait.webp 960w"
+          sizes="(max-width: 600px) 90vw, 56vw"
+          width="960"
+          height="1440"
+          alt="Black-and-white portrait of Eugene Gusakov"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+    <div class="hero-details">
+      <div class="hero-role">
+        <p class="lead">Mobile Game QA Engineer</p>
+        <p>9 years in QA · 2017–2025</p>
+        <p>Minsk, Belarus · Open to relocation</p>
+      </div>
+      <div class="hero-intro">
+        <p>I test gameplay, economy and LiveOps for iOS and Android releases. In AI-assisted QA, I verify generated changes through code review, builds, tests and manual checks.</p>
+        <p>I’m also the solo founder building Corens for iOS and Android.</p>
+        <p>Open to remote-first roles in Mobile Game QA, AI-assisted QA and AI Application Quality.</p>
+        <div class="actions">
+          <a class="button" href={telegram}>Message on Telegram <span aria-hidden="true">↗</span></a>
+          <a href={cv} download>Download CV <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-section" id="work" aria-labelledby="work-heading">
+    <div class="wrap section-pad">
+      <div class="section-intro">
+        <h2 id="work-heading">Independent work</h2>
+        <p>Two products show how I apply QA to AI-assisted development, from checking generated changes to deciding what an audit score can claim.</p>
+      </div>
+      <div class="work-list">
+        <article>
+          <h3><CorensHint /></h3>
+          <p>From a Telegram Mini App MVP to a native iOS and Android rebuild. How I specify changes and verify what agents produce.</p>
+        </article>
+        <article>
+          <h3><a href="/work/glook">Glook <span aria-hidden="true">→</span></a></h3>
+          <p>A web audit with clear rules for what can affect a score. The private beta is temporarily offline after a security incident while safeguards are strengthened.</p>
+        </article>
+      </div>
+      <p class="also-built">Also built <a href="https://phoenix-finance-revolution.vercel.app">Phoenix Finance</a>, <a href="https://ssselena-land.vercel.app">Strategic Sessions landing</a> and <a href="https://therapy-landing-sepia.vercel.app/">Therapy landing</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap section-pad split" id="experience" aria-labelledby="experience-heading">
+    <div class="section-aside">
+      <h2 id="experience-heading">QA experience</h2>
+      <p>Mobile games, web products and SaaS.</p>
+    </div>
+    <ol class="experience">
+      {experience.map(({ name, project, dates, detail }) => (
+        <li>
+          <details>
+            <summary>
+              <span class="job">
+                <strong>{name}</strong>
+                {project && <span>{project}</span>}
+              </span>
+              <span class="job-date">{dates}</span>
+            </summary>
+            <p>{detail}</p>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="tools-section" aria-labelledby="tools-heading">
+    <div class="wrap split section-pad">
+      <h2 id="tools-heading">Tools I use</h2>
+      <dl class="tools">
+        <div><dt>Testing</dt><dd>Postman, Playwright, TestRail, Jira</dd></div>
+        <div><dt>Investigation</dt><dd>Firebase Analytics, Crashlytics, BigQuery, SQL</dd></div>
+        <div><dt>AI workflows</dt><dd>Claude Code, Codex, MCP servers</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+    <div class="wrap section-pad">
+      <h2 id="contact-heading">Contact</h2>
+      <p>English: Pre-Intermediate. Strongest in written and asynchronous communication.</p>
+      <a class="contact-display" href={telegram} aria-label="Message @eugenegusakov on Telegram">@eugenegusakov</a>
+      <ul class="social-links" role="list">
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+        <li><a href={linkedin}>LinkedIn</a></li>
+        <li><a href={github}>GitHub</a></li>
+        <li><a href={cv} download>Download CV</a></li>
+      </ul>
+    </div>
+  </section>
+</Site>

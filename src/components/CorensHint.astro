@@ -1,0 +1,33 @@
+<span class="project-hint" data-project-hint>
+  <button type="button" aria-describedby="corens-waitlist">Corens</button>
+  <span class="hint-bubble" id="corens-waitlist" role="tooltip" hidden>
+    The Corens waitlist is coming soon.
+  </span>
+</span>
+
+<script>
+  document.querySelectorAll('[data-project-hint]').forEach((hint) => {
+    const button = hint.querySelector('button')!;
+    const bubble = hint.querySelector<HTMLElement>('[role="tooltip"]')!;
+
+    hint.addEventListener('pointerenter', (event) => {
+      if ((event as PointerEvent).pointerType !== 'touch') bubble.hidden = false;
+    });
+    hint.addEventListener('pointerleave', (event) => {
+      if ((event as PointerEvent).pointerType !== 'touch' && !button.matches(':focus-visible')) {
+        bubble.hidden = true;
+      }
+    });
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) bubble.hidden = false;
+    });
+    button.addEventListener('blur', () => { bubble.hidden = true; });
+    button.addEventListener('click', () => { bubble.hidden = false; });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') bubble.hidden = true;
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (event.target instanceof Node && !hint.contains(event.target)) bubble.hidden = true;
+    });
+  });
+</script>

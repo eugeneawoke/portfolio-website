@@ -1,0 +1,128 @@
+---
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  profile?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description, path, profile = false, noindex = false } = Astro.props;
+const canonical = new URL(path, Astro.site!);
+const image = new URL('/og.jpg', canonical);
+const imageAlt = 'Eugene Gusakov, Mobile Game QA Engineer';
+const nav = [
+  { href: '/#work', label: 'Work' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#242426" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content={profile ? 'profile' : 'website'} />
+    <meta property="og:site_name" content="Eugene Gusakov" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={image.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image.href} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner wrap">
+        {profile && <span class="header-name" aria-hidden="true"><span>Eugene</span> <span>Gusakov</span></span>}
+        <nav aria-label="Main navigation">
+          {nav.map(({ href, label }) => <a href={href}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    {!profile && (
+      <footer class="site-footer wrap">
+        <a href="/">Eugene Gusakov</a>
+        <a href="/#contact">Contact <span aria-hidden="true">↗</span></a>
+      </footer>
+    )}
+  </body>
+</html>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const title = document.querySelector<HTMLElement>('.hero .name');
+  const headerName = header.querySelector<HTMLElement>('.header-name');
+  const words = Array.from(title?.querySelectorAll<HTMLElement>('.name-word') ?? []);
+  const targets = Array.from(headerName?.querySelectorAll('span') ?? []);
+  const contact = document.querySelector('.contact-section');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+
+  function renderHeader() {
+    frame = 0;
+    const scroll = window.scrollY;
+    header.style.setProperty('--header-alpha', String(.2 * Math.min(scroll / 64, 1)));
+    header.toggleAttribute('data-scrolled', scroll > 0);
+    const contactBounds = contact?.getBoundingClientRect();
+    const headerMidpoint = header.offsetHeight / 2;
+    header.toggleAttribute('data-light-surface', !!contactBounds &&
+      contactBounds.top < headerMidpoint && contactBounds.bottom > headerMidpoint);
+    if (!title) return;
+
+    const titleTop = title.getBoundingClientRect().top + scroll;
+    const distance = titleTop + title.offsetHeight - header.offsetHeight;
+    const progress = Math.max(0, Math.min(scroll / Math.max(distance, 1), 1));
+    const settled = progress >= 1;
+    header.toggleAttribute('data-name-settled', settled);
+    title.toggleAttribute('data-name-settled', settled);
+
+    words.forEach((word, index) => {
+      if (reducedMotion.matches || progress === 0 || settled) {
+        word.style.transform = '';
+        return;
+      }
+
+      const start = word.parentElement!.getBoundingClientRect();
+      const end = targets[index].getBoundingClientRect();
+      const scale = end.width / word.offsetWidth;
+      const x = (end.left - start.left) * progress;
+      const y = scroll + (end.top - start.top - scroll + (end.height - word.offsetHeight * scale) / 2) * progress;
+      word.style.transform = `translate(${x}px, ${y}px) scale(${1 + (scale - 1) * progress})`;
+    });
+  }
+
+  function queueHeader() {
+    if (!frame) frame = requestAnimationFrame(renderHeader);
+  }
+
+  window.addEventListener('scroll', queueHeader, { passive: true });
+  window.addEventListener('resize', queueHeader);
+  reducedMotion.addEventListener('change', queueHeader);
+  document.fonts.ready.then(queueHeader);
+  renderHeader();
+</script>

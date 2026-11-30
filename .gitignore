@@ -3,3 +3,7 @@ output/
 .claude/
 CLAUDE.md
 AGENTS.md
+node_modules/
+dist/
+.astro/
+.vercel/

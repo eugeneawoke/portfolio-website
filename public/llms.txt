@@ -1,0 +1,12 @@
+# Eugene Gusakov
+
+> Mobile Game QA Engineer with 9 years in QA across mobile games, web products and SaaS (2017–2025). Independent Builder and QA Practitioner since January 2026.
+
+Core experience includes gameplay and meta systems, LiveOps, economy, server-side configuration, analytics and iOS and Android release testing. Eugene is open to remote-first roles in Mobile Game QA, AI-assisted QA and AI Application Quality. Based in Minsk, Belarus and open to relocation. English: Pre-Intermediate; strongest in written and asynchronous communication.
+
+## Portfolio
+
+- [Profile and experience](https://eugenegusakov.vercel.app/)
+- [Corens](https://eugenegusakov.vercel.app/work/corens): From an early Telegram Mini App MVP to an iOS and Android rebuild in development.
+- [Glook](https://eugenegusakov.vercel.app/work/glook): Web audit quality contract and testing approach. Private beta temporarily offline after a security incident while safeguards are strengthened.
+- [QA CV](https://eugenegusakov.vercel.app/Eugene_Gusakov_AI_Quality_CV.pdf)

@@ -1,0 +1,51 @@
+---
+import Site from '../../layouts/Site.astro';
+---
+
+<Site
+  title="Corens | AI-Assisted QA Case Study by Eugene Gusakov"
+  description="How Eugene Gusakov took Corens from an early Telegram Mini App MVP to an iOS and Android rebuild, with specifications, AI agent review and release checks."
+  path="/work/corens"
+>
+  <article>
+    <header class="wrap case-hero">
+      <a class="back" href="/#work"><span aria-hidden="true">←</span> Independent work</a>
+      <div class="case-title">
+        <h1>Corens</h1>
+        <p class="lead">From a Telegram Mini App to a native mobile rebuild</p>
+      </div>
+      <p class="status">Backend in active development. Design prototype in progress. A waitlist is planned.</p>
+    </header>
+
+    <section class="case-field">
+      <div class="wrap split section-pad">
+        <h2>From MVP to mobile</h2>
+        <div class="prose">
+          <p>Corens began as a Telegram Mini App for anonymous, mood-based discovery. People could exchange contact details by mutual consent. I launched an early MVP and collected feedback from an existing audience.</p>
+          <p>I'm rebuilding Corens for iOS and Android under Cohaerens Studio, with a Flutter client and a Rust backend.</p>
+          <!-- Reserved for the owner: replace the hidden button with a waitlist link once its URL is available. -->
+          <button type="button" hidden disabled>Join the waitlist</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split section-pad">
+      <h2>How I verify agent work</h2>
+      <div class="prose">
+        <p>I define expected behavior in a specification, record decisions and use Claude Code, Codex and MCP servers to guide implementation.</p>
+        <ol class="verification">
+          <li><strong>Specify the change.</strong> Write down expected behavior and acceptance criteria before implementation.</li>
+          <li><strong>Check the implementation.</strong> Review the diff against the spec, use independent review and run builds and automated tests through CI gates.</li>
+          <li><strong>Verify before release.</strong> Check product behavior by hand with smoke tests and use release gates. I retain control over material decisions.</li>
+        </ol>
+      </div>
+    </section>
+  </article>
+
+  <aside class="case-field" aria-labelledby="next-case-heading">
+    <div class="wrap next-case">
+      <h2 id="next-case-heading">Next case</h2>
+      <a href="/work/glook">Glook <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+</Site>
