@@ -11,8 +11,8 @@ interface Props {
 
 const { title, description, path, profile = false, noindex = false } = Astro.props;
 const canonical = new URL(path, Astro.site!);
-const image = new URL('/og.jpg', canonical);
-const imageAlt = 'Eugene Gusakov, Mobile Game QA Engineer';
+const image = new URL('/og.jpg?v=portrait', canonical);
+const imageAlt = 'Black-and-white portrait of Eugene Gusakov, Mobile Game QA Engineer';
 const nav = [
   { href: '/#work', label: 'Work' },
   { href: '/#experience', label: 'Experience' },
