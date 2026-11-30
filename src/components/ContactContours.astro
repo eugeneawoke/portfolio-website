@@ -1,0 +1,151 @@
+<canvas class="contact-contours" aria-hidden="true"></canvas>
+
+<style>
+  .contact-contours {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 70%;
+    height: 100%;
+    pointer-events: none;
+    mask-image: linear-gradient(to right, transparent, #000 31%);
+  }
+
+  @media (max-width: 800px) {
+    .contact-contours {
+      inset: 30% 0 0;
+      width: 100%;
+      height: 70%;
+      opacity: .55;
+      mask-image: linear-gradient(148deg, transparent 26%, #000 72%);
+    }
+  }
+</style>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.contact-contours')!;
+  const contact = canvas.closest<HTMLElement>('.contact-section')!;
+  const context = canvas.getContext('2d');
+
+  if (context) {
+    const ctx = context;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+    const duration = 2300;
+    const lineCount = 42;
+    const samples = 84;
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let visible = false;
+    let played = false;
+    let start = 0;
+    let pointer = 0;
+    let targetPointer = 0;
+
+    function draw(progress: number) {
+      if (!width || !height) return;
+      ctx.clearRect(0, 0, width, height);
+      const sweep = progress * 1.6 - .26;
+      const light = Math.sin(progress * Math.PI);
+      const ridge = .66 + pointer * .1;
+      const ink = ctx.createLinearGradient(0, 0, width, height * .25);
+      ink.addColorStop(0, 'rgba(62, 56, 63, 0)');
+      ink.addColorStop(.35, 'rgba(62, 56, 63, .16)');
+      ink.addColorStop(.69, 'rgba(62, 56, 63, .43)');
+      ink.addColorStop(1, 'rgba(103, 70, 85, .3)');
+      const glow = ctx.createLinearGradient(0, 0, width, 0);
+      const stop = Math.min(.99, Math.max(.01, sweep));
+      glow.addColorStop(Math.max(0, stop - .28), 'rgba(133, 47, 80, 0)');
+      glow.addColorStop(stop, `rgba(133, 47, 80, ${light * .84})`);
+      glow.addColorStop(Math.min(1, stop + .24), 'rgba(133, 47, 80, 0)');
+
+      for (let row = 0; row < lineCount; row++) {
+        const depth = row / (lineCount - 1);
+        const base = depth * 1.16 - .02;
+        ctx.beginPath();
+
+        for (let sample = 0; sample <= samples; sample++) {
+          const x = sample / samples;
+          const fold = Math.exp(-18 * (x - ridge - depth * .11) ** 2);
+          const crest = Math.sin(depth * 4.7 + x * 2.3) * fold * .32;
+          const ripple = Math.sin(x * 14 - depth * 6) * fold * .04;
+          const pulse = Math.exp(-41 * (x - sweep) ** 2) * light;
+          const y = base + x * .24 - crest + ripple - pulse * (.11 + .06 * Math.sin(depth * 9));
+          if (sample === 0) ctx.moveTo(0, y * height);
+          else ctx.lineTo(x * width, y * height);
+        }
+
+        ctx.lineWidth = row % 6 === 0 ? 1.1 : .65;
+        ctx.strokeStyle = ink;
+        ctx.stroke();
+        if (light > .001) {
+          ctx.strokeStyle = glow;
+          ctx.stroke();
+        }
+      }
+    }
+
+    function tick(now: number) {
+      frame = 0;
+      const progress = played ? 1 : Math.min((now - start) / duration, 1);
+      played = progress === 1;
+      const delta = targetPointer - pointer;
+      pointer = Math.abs(delta) < .002 ? targetPointer : pointer + delta * .16;
+      draw(progress);
+      if (!played || pointer !== targetPointer) schedule();
+    }
+
+    function schedule() {
+      if (!frame && visible && !reducedMotion.matches && !document.hidden) {
+        frame = requestAnimationFrame(tick);
+      }
+    }
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+
+    new ResizeObserver(([entry]) => {
+      ({ width, height } = entry.contentRect);
+      const ratio = Math.min(devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      draw(1);
+    }).observe(canvas);
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .25;
+      if (visible) {
+        if (!played) start = performance.now();
+        schedule();
+      } else {
+        stop();
+      }
+    }, { threshold: .25 }).observe(canvas);
+
+    contact.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' || !finePointer.matches || reducedMotion.matches) return;
+      const bounds = canvas.getBoundingClientRect();
+      targetPointer = Math.max(-1, Math.min(1, 2 * (event.clientX - bounds.left) / bounds.width - 1));
+      schedule();
+    });
+    contact.addEventListener('pointerleave', () => {
+      targetPointer = 0;
+      schedule();
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) {
+        stop();
+        pointer = targetPointer = 0;
+        played = true;
+        draw(1);
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else schedule();
+    });
+  }
+</script>

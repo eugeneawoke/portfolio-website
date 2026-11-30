@@ -1,6 +1,8 @@
 ---
 import Site from '../layouts/Site.astro';
 import CorensHint from '../components/CorensHint.astro';
+import ContactContours from '../components/ContactContours.astro';
+import ToolsCatalog from '../components/ToolsCatalog.astro';
 
 const cv = '/Eugene_Gusakov_AI_Quality_CV.pdf';
 const email = 'egusakov74@gmail.com';
@@ -50,6 +52,15 @@ const experience = [
   },
 ];
 
+const tools = [
+  { category: 'Testing & debugging', featured: 'Playwright', items: ['Postman', 'Swagger', 'Playwright', 'Android Studio', 'browser DevTools', 'property-based testing'] },
+  { category: 'Test management', featured: 'TestRail', items: ['TestRail', 'Qase', 'Jira', 'Asana'] },
+  { category: 'Analytics & data', featured: 'Firebase Analytics', items: ['Firebase Analytics', 'Firebase A/B Testing', 'Crashlytics', 'BigQuery', 'Localytics', 'SQL'] },
+  { category: 'CI & quality gates', featured: 'GitHub Actions', items: ['GitHub Actions', 'Jenkins', 'Git', 'static analysis', 'dependency auditing', 'secret scanning'] },
+  { category: 'AI workflows', featured: 'Claude Code', items: ['Claude Code', 'Codex', 'Cursor', 'MCP servers', 'OpenAI and Anthropic APIs', 'multi-agent development with cross-model code review'] },
+  { category: 'Backend & infrastructure', featured: 'Rust', items: ['Rust', 'Axum', 'PostgreSQL', 'Docker', 'Linux VPS', 'Next.js', 'TypeScript', 'Supabase'] },
+];
+
 const profile = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -75,7 +86,7 @@ const profile = {
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(profile)} />
   <section class="hero wrap" aria-labelledby="eugene-gusakov">
     <div class="hero-mast">
-      <h1 class="name" id="eugene-gusakov">
+      <h1 class="name" id="eugene-gusakov" tabindex="-1">
         <span><span class="name-word">Eugene</span></span>
         <span><span class="name-word">Gusakov</span></span>
       </h1>
@@ -95,7 +106,7 @@ const profile = {
       <div class="hero-role">
         <p class="lead">Mobile Game QA Engineer</p>
         <p>9 years in QA · 2017–2025</p>
-        <p>Minsk, Belarus · Open to relocation</p>
+        <p>Minsk, Belarus · Remote-first · Open to relocation</p>
       </div>
       <div class="hero-intro">
         <p>I test gameplay, economy and LiveOps for iOS and Android releases. In AI-assisted QA, I verify generated changes through code review, builds, tests and manual checks.</p>
@@ -111,18 +122,15 @@ const profile = {
 
   <section class="work-section" id="work" aria-labelledby="work-heading">
     <div class="wrap section-pad">
-      <div class="section-intro">
-        <h2 id="work-heading">Independent work</h2>
-        <p>Two products show how I apply QA to AI-assisted development, from checking generated changes to deciding what an audit score can claim.</p>
-      </div>
+      <h2 id="work-heading">My products</h2>
       <div class="work-list">
         <article>
           <h3><CorensHint /></h3>
-          <p>From a Telegram Mini App MVP to a native iOS and Android rebuild. How I specify changes and verify what agents produce.</p>
+          <p>A mood-based social discovery app. I launched the first version as a Telegram Mini App and am now rebuilding it for iOS and Android.</p>
         </article>
         <article>
           <h3><a href="/work/glook">Glook <span aria-hidden="true">→</span></a></h3>
-          <p>A web audit with clear rules for what can affect a score. The private beta is temporarily offline after a security incident while safeguards are strengthened.</p>
+          <p>I built Glook to audit websites for SEO, AI visibility, performance and accessibility. The private beta is temporarily offline after a security incident while safeguards are strengthened. (<a href="https://github.com/eugeneawoke/ShipReady">View the source code on GitHub</a>.)</p>
         </article>
       </div>
       <p class="also-built">Also built <a href="https://phoenix-finance-revolution.vercel.app">Phoenix Finance</a>, <a href="https://ssselena-land.vercel.app">Strategic Sessions landing</a> and <a href="https://therapy-landing-sepia.vercel.app/">Therapy landing</a>.</p>
@@ -137,7 +145,7 @@ const profile = {
     <ol class="experience">
       {experience.map(({ name, project, dates, detail }) => (
         <li>
-          <details>
+          <details name="qa-experience">
             <summary>
               <span class="job">
                 <strong>{name}</strong>
@@ -152,18 +160,10 @@ const profile = {
     </ol>
   </section>
 
-  <section class="tools-section" aria-labelledby="tools-heading">
-    <div class="wrap split section-pad">
-      <h2 id="tools-heading">Tools I use</h2>
-      <dl class="tools">
-        <div><dt>Testing</dt><dd>Postman, Playwright, TestRail, Jira</dd></div>
-        <div><dt>Investigation</dt><dd>Firebase Analytics, Crashlytics, BigQuery, SQL</dd></div>
-        <div><dt>AI workflows</dt><dd>Claude Code, Codex, MCP servers</dd></div>
-      </dl>
-    </div>
-  </section>
+  <ToolsCatalog groups={tools} />
 
   <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+    <ContactContours />
     <div class="wrap section-pad">
       <h2 id="contact-heading">Contact</h2>
       <p>English: Pre-Intermediate. Strongest in written and asynchronous communication.</p>
